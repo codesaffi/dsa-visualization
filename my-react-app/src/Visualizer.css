@@ -6,7 +6,9 @@
       --success: #34d399;
       --danger: #fb7185;
       --bar-bg: linear-gradient(180deg,#60a5fa 0%, #0284c7 100%);
-      --bar-width: 28px;
+      --bar-width: 28px; /* default bar width; reduced on mobile via media queries */
+      --canvas-height: 420px; /* default canvas height */
+      --max-app-width: 1100px;
     }
 
     *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
@@ -27,7 +29,7 @@
 
     .app {
       width:100%;
-      max-width:1100px;
+      max-width:var(--max-app-width);
       border-radius:12px;
       background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
       box-shadow: 0 6px 30px rgba(2,6,23,0.6);
@@ -43,7 +45,7 @@
     }
 
     h1{font-size:18px;margin:0 8px 0 0}
-    .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
 
     .controls label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
     .controls input[type="range"]{width:140px}
@@ -73,7 +75,7 @@
 
     .canvas {
       flex:1;
-      height:420px;
+      height:var(--canvas-height);
       border-radius:10px;
       background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
       padding:16px;
@@ -118,6 +120,31 @@
       border:1px solid rgba(255,255,255,0.02);
       font-size:13px;
       color:var(--muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width:880px){
+      :root{ --max-app-width: 880px }
+      .visual{flex-direction:column}
+      .legend{width:100%}
+      .canvas{height:360px}
+    }
+
+    @media (max-width:600px){
+      :root{ --max-app-width: 100%; }
+      body{ padding:16px }
+      :root{ --bar-width: 16px; --canvas-height: 300px }
+      .top{padding:12px}
+      h1{font-size:16px}
+      .controls input[type="range"]{width:120px}
+      .controls input[type="number"]{width:56px}
+      .canvas{padding:10px}
+      .bar{margin:0 4px}
+      .bar .label{font-size:10px; top:-18px}
+      .legend{padding:10px;font-size:13px}
+      button{padding:8px 10px}
+      .visual{gap:12px}
+      .legend > div, .legend .row{gap:6px}
     }
 
     .legend .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
